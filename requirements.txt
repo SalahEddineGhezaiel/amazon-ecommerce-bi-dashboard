@@ -1,0 +1,6 @@
+# Local environment only; Colab ships its own versions (checked in the notebook's setup cell)
+pandas==2.3.0
+numpy==2.3.0
+matplotlib==3.10.8
+ipykernel==6.30.1
+nbconvert==7.16.6

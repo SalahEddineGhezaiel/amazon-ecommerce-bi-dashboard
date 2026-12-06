@@ -1,0 +1,12 @@
+# Raw data: 69 MB, re-downloadable from Kaggle (link in README); never committed or edited
+data/raw/*
+!data/raw/.gitkeep
+
+# Python / Jupyter
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Power BI autosave / temp
+powerbi/*.pbix.bak
+~$*
