@@ -1,0 +1,26 @@
+﻿Q-ID,Dimension,Colonne(s),Anomalie,Lignes concernées,% des lignes,Gravité,Règle prévue
+Q01,Complétude,"Amount, currency",Montant et devise manquants,7795,6.04,Majeure,C07
+Q02,Complétude,fulfilled-by,Expéditeur vide lorsque Fulfilment = Amazon (manquant structurel),89698,69.55,Mineure,C11
+Q03,Complétude,promotion-ids,Identifiant de promotion vide = ligne sans promotion (manquant structurel),49153,38.11,Majeure,C11
+Q04,Complétude,"ship-city, ship-state, ship-postal-code, ship-country",Adresse de livraison entièrement manquante,33,0.03,Majeure,C10
+Q05,Complétude,Courier Status,Statut transporteur manquant,6872,5.33,Mineure,C11
+Q06,Complétude,Unnamed: 22,Colonne sans en-tête ni signification métier (False ou vide),49050,38.03,Mineure,C01
+Q07,Conformité (structure),index,Colonne technique : simple numéro de ligne,128975,100.0,Mineure,C01
+Q08,Unicité,Toutes sauf index,Doublons exacts (copies en trop),6,0.0,Critique,C05
+Q09,Unicité,"Order ID, SKU","Clé de ligne (Order ID, SKU) répétée (inclut les doublons exacts)",7,0.01,Critique,C05
+Q10,Validité,Date,Date stockée en texte au format mm-dd-yy,128975,100.0,Majeure,C02
+Q11,Validité,ship-postal-code,Code postal stocké en nombre décimal (ex. 400081.0),128942,99.97,Mineure,C02
+Q12,Conformité (structure),Toutes,"Noms de colonnes hétérogènes (espace final, tirets, espaces, casse mixte)",128975,100.0,Mineure,C01
+Q13,Cohérence,Category,Libellé de catégorie en minuscules (« kurta ») parmi des libellés capitalisés,49877,38.67,Mineure,C03
+Q14,Cohérence,ship-state,État écrit avec une casse ou des espaces non standard (résolu par strip + majuscules),4897,3.8,Majeure,C04
+Q15,Cohérence,ship-state,"État abrégé, mal orthographié, ancien nom ou non géographique (hors référentiel)",1127,0.87,Majeure,C04
+Q16,Cohérence,ship-city,Ville écrite avec une casse ou des espaces différents de sa graphie dominante,14801,11.48,Majeure,C03
+Q17,Cohérence,"Status, Courier Status",Statut de commande contradictoire avec le statut transporteur,231,0.18,Majeure,C08
+Q18,Cohérence,"Qty, Status",Quantité nulle sur une ligne non annulée,106,0.08,Critique,C08
+Q19,Cohérence,"Amount, Status",Montant nul sur une ligne génératrice de CA,2262,1.75,Critique,C08
+Q20,Cohérence,"Amount, Status",Montant manquant sur une ligne non annulée (non imputable),229,0.18,Critique,C07
+Q21,Cohérence,"Qty, Status",Quantité commandée conservée sur une ligne annulée,5631,4.37,Mineure,C06
+Q22,Cohérence,"SKU, ASIN",Correspondance SKU <-> ASIN non univoque,379,0.29,Mineure,C13
+Q23,Cohérence,"Sales Channel, Amount, currency",Canal Non-Amazon : aucun montant renseigné,124,0.1,Majeure,C07
+Q24,Exactitude/Atypiques,Amount,"Montant atypique selon la méthode IQR (au-delà de Q3 + 1,5 × IQR)",3743,2.9,Mineure,C09
+Q25,Complétude,Date,"Ligne appartenant à un mois partiellement couvert (mars, juin)",37868,29.36,Majeure,C12
