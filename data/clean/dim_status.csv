@@ -1,0 +1,14 @@
+﻿status,status_group,is_revenue,is_shipped
+Cancelled,Annulé,False,False
+Pending,En attente,False,False
+Pending - Waiting for Pick Up,En attente,False,False
+Shipped,Expédié,True,True
+Shipped - Damaged,Perdu/Endommagé,False,True
+Shipped - Delivered to Buyer,Livré,True,True
+Shipped - Lost in Transit,Perdu/Endommagé,False,True
+Shipped - Out for Delivery,Expédié,True,True
+Shipped - Picked Up,Expédié,True,True
+Shipped - Rejected by Buyer,Retourné,False,True
+Shipped - Returned to Seller,Retourné,False,True
+Shipped - Returning to Seller,Retourné,False,True
+Shipping,En attente,False,False

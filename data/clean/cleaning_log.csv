@@ -1,0 +1,34 @@
+﻿Étape,Règle,Action,Lignes concernées,Lignes en sortie
+1,C01,Colonnes renommées en snake_case ; `index` -> `source_row_id` ; `Unnamed: 22` supprimée,128975,128975
+2,C02,`date` texte mm-dd-yy -> datetime,128975,128975
+3,C02,`ship_postal_code` décimal -> texte à 6 chiffres,128942,128975
+4,C03,"Espaces superflus supprimés (toutes colonnes texte, nombre de valeurs)",257,128975
+5,C03,Catégories en casse Titre (`kurta` -> `Kurta`),49877,128975
+6,C03,Tailles en majuscules,378,128975
+7,C03,"Villes : chiffres / téléphones retirés, ponctuation et casse Titre",112454,128975
+8,C04,États corrigés par la casse seule,4897,128975
+9,C04,"États corrigés par la table de correspondance (abréviations, fautes, anciens noms)",1126,128975
+10,C04,"Libellés non géographiques (APO) -> manquant, traité en C10",1,128975
+11,C05,Mise en quarantaine : Copie exacte d'une autre ligne,6,128969
+12,C05,Mise en quarantaine : Date invalide,0,128969
+13,C05,Mise en quarantaine : Statut absent de la table A.3.1,0,128969
+14,C05,Mise en quarantaine : Identifiant de commande mal formé,0,128969
+15,C05,Mise en quarantaine : Quantité ou montant négatif,0,128969
+16,C05,"Clé (order_id, sku) répétée sans être une copie -> drapeau `is_duplicate_key`",2,128969
+17,C06,Ajout de `status_group` (13 statuts -> 6 groupes),128969,128969
+18,C06,Ajout de `is_revenue` (lignes Livré + Expédié),107578,128969
+19,C07,Ligne annulée sans montant -> 0 INR (justifié par le statut),7563,128969
+20,C07,Ligne non annulée sans montant -> montant laissé vide + drapeau `is_amount_missing`,229,128969
+21,C07,Devise vide -> INR (devise unique du fichier),7792,128969
+22,C08,Vente à 0 INR -> drapeau `is_zero_amount_sale`,2262,128969
+23,C08,Quantité 0 sur ligne non annulée -> drapeau `is_zero_qty_active`,106,128969
+24,C08,Statut commande / transporteur contradictoire -> drapeau `is_status_conflict`,231,128969
+25,C09,"Montant > Q3 + 1,5 × IQR = 1,283.00 INR -> drapeau `is_amount_outlier`",3743,128969
+26,C09,Calcul de `unit_price` = amount / qty (qty > 0),116042,128969
+27,C10,`ship_city` manquant -> « Non renseigné »,34,128969
+28,C10,`ship_state` manquant -> « Non renseigné »,34,128969
+29,C10,`ship_postal_code` manquant -> « Non renseigné »,33,128969
+30,C10,`ship_country` manquant -> « Non renseigné »,33,128969
+31,C11,`fulfilled_by` vide (expédié par Amazon) -> « Amazon »,89692,128969
+32,C11,`courier_status` vide -> « Non renseigné »,6872,128969
+33,C11,`promotion_ids` -> indicateur `has_promotion` (colonne brute retirée),79819,128969

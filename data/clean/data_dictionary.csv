@@ -1,0 +1,51 @@
+﻿Table,Colonne,Type,Description,Exemple
+fact_orders,source_row_id,int64,Numéro de la ligne dans le fichier brut (lignage),0
+fact_orders,order_id,object,Identifiant de commande Amazon (3 chiffres) ou Non-Amazon (S + 2 chiffres),405-8078784-5731545
+fact_orders,date_key,int64,"Clé de date AAAAMMJJ, relie la table de faits à dim_date",20220430
+fact_orders,sku,object,"Référence article (style + taille), relie la table de faits à dim_product",SET389-KR-NP-S
+fact_orders,asin,object,Identifiant produit Amazon (gardé dans les faits : non univoque par SKU),B09KXVBD7Z
+fact_orders,geo_key,int64,"Clé géographique, relie la table de faits à dim_geography",3913
+fact_orders,status,object,"Statut détaillé de la ligne, relie la table de faits à dim_status",Cancelled
+fact_orders,fulfilment,object,Mode d'expédition : Amazon (FBA) ou Merchant (vendeur),Merchant
+fact_orders,fulfilled_by,object,Expéditeur effectif : Amazon ou Easy Ship,Easy Ship
+fact_orders,sales_channel,object,Canal de vente : Amazon.in ou Non-Amazon,Amazon.in
+fact_orders,ship_service_level,object,Niveau de service : Expedited ou Standard,Standard
+fact_orders,courier_status,object,"Statut transporteur (Shipped, Unshipped, Cancelled, Non renseigné)",Non renseigné
+fact_orders,b2b,bool,Vrai si le client est un professionnel,False
+fact_orders,has_promotion,bool,Vrai si au moins une promotion a été appliquée,False
+fact_orders,ship_postal_code,string,"Code postal de livraison (texte, 6 chiffres) ou Non renseigné",400081
+fact_orders,currency,object,Devise du montant (INR),INR
+fact_orders,qty,int64,Quantité commandée (unités),0
+fact_orders,amount,float64,Montant de la ligne en INR ; vide si inconnu (jamais imputé),647.62
+fact_orders,unit_price,float64,Prix unitaire en INR = amount / qty (vide si qty = 0),406.0
+fact_orders,is_duplicate_key,bool,"Drapeau : couple (order_id, sku) présent sur plusieurs lignes non identiques",False
+fact_orders,is_amount_missing,bool,Drapeau : ligne non annulée dont le montant est inconnu,False
+fact_orders,is_zero_amount_sale,bool,Drapeau : ligne génératrice de CA avec un montant de 0 INR,False
+fact_orders,is_zero_qty_active,bool,Drapeau : quantité 0 sur une ligne non annulée,False
+fact_orders,is_status_conflict,bool,Drapeau : statut de commande contradictoire avec le statut transporteur,False
+fact_orders,is_amount_outlier,bool,"Drapeau : montant atypique (au-delà de Q3 + 1,5 × IQR)",False
+dim_date,date_key,int64,"Clé de date AAAAMMJJ, relie la table de faits à dim_date",20220331
+dim_date,date,datetime64[ns],Date calendaire,2022-03-31 00:00:00
+dim_date,year,int32,Année,2022
+dim_date,month_num,int32,"Numéro du mois (1-12), colonne de tri de month_name",3
+dim_date,month_name,object,Nom du mois en français,Mars
+dim_date,year_month,object,Année-mois AAAA-MM,2022-03
+dim_date,iso_week,int64,Numéro de semaine ISO,13
+dim_date,week_start,datetime64[ns],Lundi de la semaine (axe des courbes hebdomadaires),2022-03-28 00:00:00
+dim_date,day_of_week_num,int32,"Numéro du jour (1 = lundi), colonne de tri de day_name",4
+dim_date,day_name,object,Nom du jour en français,Jeudi
+dim_date,is_weekend,bool,Vrai le samedi et le dimanche,False
+dim_date,is_partial_month,bool,Vrai si le mois n'est pas entièrement couvert par les données (C12),True
+dim_product,sku,object,"Référence article (style + taille), relie la table de faits à dim_product",AN201-RED-M
+dim_product,style,object,Code du modèle,AN201
+dim_product,category,object,Catégorie de produit,Bottom
+dim_product,size,object,Taille (libellé affiché),M
+dim_product,size_order,int64,"Ordre de tri des tailles (XS = 1 ... 6XL = 10, FREE = 99) : tri uniquement, pas un encodage",3
+dim_geography,geo_key,int64,"Clé géographique, relie la table de faits à dim_geography",1
+dim_geography,ship_state,object,État ou territoire de livraison (nom officiel) ou Non renseigné,Andaman and Nicobar Islands
+dim_geography,ship_city,object,Ville de livraison (nettoyée) ou Non renseigné,Andaman And Nicobar Islands Port Blair
+dim_geography,country,object,"Pays (India), aide le géocodage de la carte Power BI",India
+dim_status,status,object,"Statut détaillé de la ligne, relie la table de faits à dim_status",Cancelled
+dim_status,status_group,object,"Groupe de statut (Livré, Expédié, En attente, Annulé, Retourné, Perdu/Endommagé)",Annulé
+dim_status,is_revenue,bool,Vrai si la ligne génère du chiffre d'affaires (Livré ou Expédié),False
+dim_status,is_shipped,bool,Vrai si la ligne a quitté l'entrepôt (dénominateur du taux de retour),False

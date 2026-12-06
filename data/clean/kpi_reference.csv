@@ -1,0 +1,10 @@
+﻿ID,KPI,Valeur,Unité
+K01,Chiffre d'affaires net,69660658.0,INR
+K02,Nombre de commandes,120378.0,commandes
+K03,Panier moyen,694.23,INR / commande
+K04,Taux d'annulation,14.21,%
+K05,Taux de retour,1.92,%
+K06,Quantité vendue,107904.0,unités
+K07,Part du CA B2B,0.79,%
+K08,Taux de lignes promotionnelles,61.89,%
+K09,Part fulfilment Amazon,69.55,%
