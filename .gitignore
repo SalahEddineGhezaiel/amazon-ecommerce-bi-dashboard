@@ -10,3 +10,6 @@ __pycache__/
 # Power BI autosave / temp
 powerbi/*.pbix.bak
 ~$*
+
+# Personal study notes
+notes/
